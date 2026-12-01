@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 26 Nov 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-02：2.1.333 → 2.1.333（1 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-02</guid>
+   <pubDate>Wed, 02 Dec 2026 07:00:00 +0900</pubDate>
+   <description>2.1.333 是近期篇幅最大的一期（将近 270 条改动）：重头戏是给 mod/插件生态加了一整套新 API（流式模型调用、文件读写、自定义 UI 渲染等），同时集中修掉了一长串会让 Claude Code 卡死、丢输出或内存暴涨的老问题；另外有两处值得留意的破坏性变更，分别影响 `--allowedTools`/`--tools` 的命令行写法和 SDK 场景下后台任务的生命周期。
+亮点：一大批「卡死」「丢输出」「内存暴涨」问题被修复；`/code-review` 支持仓库自己的 REVIEW.md；Workflow 里可以只停掉一个 agent，其它照常跑；破坏性变更：`--allowedTools` / `--tools` 不再接受空格分隔的多个值；破坏性变更：SDK 场景下，host 退出后后台命令/监控/wakeup 会被收尾；大量性能与内存优化，覆盖长会话、大仓库、Windows</description>
+  </item>
   <item>
    <title>2026-11-26：2.1.332 → 2.1.332（1 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Tue, 20 Oct 2026 07:00:00 +0900</pubDate>
    <description>2.1.304 这次信息量很大，对 mod/plugin 开发者最该留意的是 `settings.read` hook 的签名变更（一处小破坏性变更）和新增的 `decider: "person"` 强制人工审批；同时修了一批沙箱与 headless 场景下可被绕过限制的安全问题，以及重度使用 subagent/fork 的用户会踩到的“刚执行完就丢最近记忆”的坑。2.1.303 本身只是常规 bug fixes。
 亮点：mod 的 `settings.read` hook 签名变更；`tool.check` 新增 `decider: "person"`，把审批权完全锁给人；`/auto-mode-setup` 扩展到 Bedrock / Vertex / Foundry / Claude apps gateway 及遥测关闭场景；一批沙箱/安全修复：挂载盘 `rm -r` 漏提醒、Linux 沙箱正则误判、headless 绕过 max-turns；子代理修复：刚执行完就被继续提问会丢失最近工作记忆；`CLAUDE_CODE_AUTO_COMPACT_WINDOW=200k` 之前被静默当成 100K</description>
-  </item>
-  <item>
-   <title>2026-10-17：2.1.301 → 2.1.302（2 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-10-17</guid>
-   <pubDate>Sat, 17 Oct 2026 07:00:00 +0900</pubDate>
-   <description>2.1.301/2.1.302 两连发最值得关注的是一处权限相关的破坏性变更：`claude -p` 和 Agent SDK 在第三方 provider 上，没有显式指定权限模式时默认行为从 auto 变成了 default；另外 fork subagent 在更多场景下默认开启，云端 routine 失败重跑导致重复执行的问题也修了。
-亮点：`claude -p` / Agent SDK 在第三方 provider 上的默认权限模式从 auto 变成 default；fork subagent 在 claude -p / SDK / 桌面端 / VS Code 默认开启，普通 subagent 的前后台规则也变了；修复云端 routine 失败重跑导致重复执行的问题；`/config` 新增 Idle compaction 开关，ToolSearch 加载工具导致的 prompt cache miss 也修了；claude.ai/design（Claude Design）将于 2026 年 12 月 14 日关闭；Read 工具不再把任意大小的图片整个读进内存，超过 128MB 直接拒绝</description>
   </item>
  </channel>
 </rss>
