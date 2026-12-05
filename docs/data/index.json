@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.336",
- "last_digest_date": "2026-12-04",
+ "last_version": "2.1.337",
+ "last_digest_date": "2026-12-06",
  "digests": [
+  {
+   "date": "2026-12-06",
+   "from": "2.1.337",
+   "to": "2.1.337",
+   "count": 1,
+   "tldr": "本期只有一个版本 2.1.337，最值得留意的是一处行为变更：auto mode 核验不了某个操作时，`claude -p`/SDK 现在会直接报错退出而不是默默放行，跑自动化脚本的话要留意退出码；同时技能支持「后台运行」了，`/plugin install <git address>` 能一步装插件，外加一批修复了 worktree 路径误拒绝、`/code-review` 漏检 REVIEW.md 等问题。"
+  },
   {
    "date": "2026-12-04",
    "from": "2.1.334",

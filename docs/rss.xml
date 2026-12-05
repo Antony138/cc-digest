@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-06：2.1.337 → 2.1.337（1 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-06</guid>
+   <pubDate>Sun, 06 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期只有一个版本 2.1.337，最值得留意的是一处行为变更：auto mode 核验不了某个操作时，`claude -p`/SDK 现在会直接报错退出而不是默默放行，跑自动化脚本的话要留意退出码；同时技能支持「后台运行」了，`/plugin install &lt;git address&gt;` 能一步装插件，外加一批修复了 worktree 路径误拒绝、`/code-review` 漏检 REVIEW.md 等问题。
+亮点：破坏性变更：auto mode 无法核验操作时，`claude -p`/SDK 现在会报错退出；技能（skill）支持「后台运行」；`/plugin install &lt;git address&gt;` 一步装插件；worktree session 和 subagent 不再误拒绝 `tests/eval`、`x/source` 这类路径/分支名的命令；`/code-review` 漏检 REVIEW.md 规则的几个边界情况修复了；一批日常会遇到的稳定性和误判修复</description>
+  </item>
   <item>
    <title>2026-12-04：2.1.334 → 2.1.336（3 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Sat, 24 Oct 2026 07:00:00 +0900</pubDate>
    <description>这期信息量很大：2.1.309 一口气修了一长串沙盒/权限检查被绕过的安全问题，同时给 `claude ultrareview` 加上了强制 workspace trust 校验、把 `sed -i` 改成直接执行且不再能被 `/rewind` 撤销，都是要注意的破坏性变更；2.1.307 新增了面向审计场景的 `claude_code.safety_event` 遥测事件，2.1.308 只是常规小修复。
 亮点：一揽子沙盒/权限检查绕过修复；bypass permissions 模式下 rm/rmdir 改为直接拒绝；`claude ultrareview` 现在强制要求 workspace trust；`sed -i` 直接执行，不再被 `/rewind` 撤销；自托管 runner 的 checkout hook 默认 30 分钟超时；屏幕阅读器相关设置只认特定层级；修复误 @ 到无关 GitHub 用户；fork 子代理协调更可靠</description>
-  </item>
-  <item>
-   <title>2026-10-22：2.1.305 → 2.1.306（2 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-10-22</guid>
-   <pubDate>Thu, 22 Oct 2026 07:00:00 +0900</pubDate>
-   <description>2.1.306 本身只是两个小修复（云端会话里 claude -p 丢登录态、多 MCP 工具场景下的误报“prompt 过长”），真正值得关注的是 2.1.305：一次 allowedMcpServers 的行为变更会让某些原本被你拦住的 MCP server 升级后悄悄恢复加载，还新增了会削弱沙盒文件保护的 allowNestedUserNamespaces 选项，同时修复了 2.1.304 引入的让 Vertex/Bedrock/网关场景下所有请求失败的 regression。
-亮点：`allowedMcpServers` 不再过滤仅在 env 里用 `${VAR}` 的 stdio server；新增 `sandbox.allowNestedUserNamespaces`，但会削弱沙盒的文件保护；修复 2.1.304 引入的 regression：Vertex/Bedrock/网关场景下所有请求失败；修复 MCP server 被本地同名配置悄悄顶替的问题；按路径挂载的插件，在 `allowManagedPermissionRulesOnly` 组织策略下会丢失 `allowed-tools`；`/artifacts` 删除确认换成数字选择，`y`/`n` 失效</description>
   </item>
  </channel>
 </rss>
