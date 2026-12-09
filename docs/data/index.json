@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.339",
- "last_digest_date": "2026-12-07",
+ "last_version": "2.1.341",
+ "last_digest_date": "2026-12-10",
  "digests": [
+  {
+   "date": "2026-12-10",
+   "from": "2.1.340",
+   "to": "2.1.341",
+   "count": 2,
+   "tldr": "本期合并 2.1.340 和 2.1.341：最大的变化是沙箱命令默认不再读取已保存的 SSH/云登录凭证，加上 accept edits 下 `mv` 需确认、后台 session 要求文件夹信任、`claude -p` 遇账号切换会停下这几处会打断 headless/自动化工作流的调整；同时修了一批定时任务和后台 session 重启后的可靠性问题，自托管 runner 和 Windows 用户也各有需要检查的配置变更。"
+  },
   {
    "date": "2026-12-07",
    "from": "2.1.339",

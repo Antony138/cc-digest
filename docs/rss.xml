@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-10：2.1.340 → 2.1.341（2 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-10</guid>
+   <pubDate>Thu, 10 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期合并 2.1.340 和 2.1.341：最大的变化是沙箱命令默认不再读取已保存的 SSH/云登录凭证，加上 accept edits 下 `mv` 需确认、后台 session 要求文件夹信任、`claude -p` 遇账号切换会停下这几处会打断 headless/自动化工作流的调整；同时修了一批定时任务和后台 session 重启后的可靠性问题，自托管 runner 和 Windows 用户也各有需要检查的配置变更。
+亮点：破坏性变更：沙箱命令默认不再读取已保存的 SSH/云登录凭证；破坏性变更：headless/后台/定时任务场景几处行为变化，自动化流程要check一下；auto mode 现在会拦截浏览器/模拟器类 MCP 操作，即使已有 allow 规则；自托管 runner（self-hosted runner）多处配置读取和启动方式变更；定时任务与后台 session 的一批可靠性修复；Windows：Bash 对反斜杠的处理方式改了，老的转义 hook 该删了</description>
+  </item>
   <item>
    <title>2026-12-07：2.1.339 → 2.1.339（1 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Tue, 27 Oct 2026 07:00:00 +0900</pubDate>
    <description>这期可靠性修复为主，但藏着几处值得留意的变化：2.1.311 修了好几个“卡住不动”的老问题（API 拒绝重试的请求却被无限重试、中断要等超时才生效、标准会话超 200K tokens 直接报错），还把 `ultrathink` 升级成在新模型上跑满 xhigh effort；2.1.312 则撤回了刚上线没几天的 `claude_code.safety_event` 遥测事件，并悄悄改了 `--output-format json`/`stream-json` 的原始转义规则。
 亮点：`--output-format json`/`stream-json` 的原始转义规则变了；`claude_code.safety_event` 遥测事件被撤回；`ultrathink` 在新模型上跑满 xhigh effort；标准 context 会话不再因超 200K tokens 直接报错中断；修了几个“卡住不动”的可靠性老问题；超大 CLAUDE.md 不会再被截断覆写；cd 进子目录后技能不再失联</description>
-  </item>
-  <item>
-   <title>2026-10-26：2.1.310 → 2.1.310（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-10-26</guid>
-   <pubDate>Mon, 26 Oct 2026 07:00:00 +0900</pubDate>
-   <description>2.1.310 是一期常规修复为主的小版本：新增了 Monitor 工具和托管平台上的 plugin monitor 支持，同时修复了一个值得警惕的数据丢失类 bug——`cleanupPeriodDays` 设成很大的值时，后台清理会误删粘贴图片等近期文件；另外 Windows 下 Git Bash 缺失时 PreToolUse/PermissionRequest hook 会被绕过的问题也修了。
-亮点：新增 Monitor 工具，托管平台也能跑 plugin monitor；修复 `cleanupPeriodDays` 设得很大时误删近期文件（含粘贴图片）；Windows：Git Bash 缺失时 hook 判断可被绕过；修复网关/兼容服务拒绝 `effort-2025-11-24` beta 头或中途 system 消息导致请求失败；修复 "Prompt 过长" 后的 compaction 可能让下一次请求再次失败；Linux：`/sandbox` 能说清 AppArmor 限制用户命名空间导致沙盒起不来</description>
   </item>
  </channel>
 </rss>
