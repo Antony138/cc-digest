@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.341",
- "last_digest_date": "2026-12-10",
+ "last_version": "2.1.346",
+ "last_digest_date": "2026-12-12",
  "digests": [
+  {
+   "date": "2026-12-12",
+   "from": "2.1.345",
+   "to": "2.1.346",
+   "count": 2,
+   "tldr": "本期合并 2.1.345 和 2.1.346：最大的坑是修复了 Node 18/20 下 `npm install` 可能装回半年前的 2.1.197 老版本的问题，没锁版本号的人建议马上重装核实；另外 auto mode 两处收紧（忽略 skill/command/agent 自带 hooks 的批准、沙箱内 Bash 不再被 `sandbox.autoAllowBashIfSandboxed` 直接放行）和 macOS/Linux 沙箱把 Claude Code 自身设为只读，都可能让老流程突然多弹确认框；同时还有一批 Monitor、后台 session 和定时任务相关的可靠性修复。"
+  },
   {
    "date": "2026-12-10",
    "from": "2.1.340",

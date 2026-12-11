@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-12：2.1.345 → 2.1.346（2 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-12</guid>
+   <pubDate>Sat, 12 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期合并 2.1.345 和 2.1.346：最大的坑是修复了 Node 18/20 下 `npm install` 可能装回半年前的 2.1.197 老版本的问题，没锁版本号的人建议马上重装核实；另外 auto mode 两处收紧（忽略 skill/command/agent 自带 hooks 的批准、沙箱内 Bash 不再被 `sandbox.autoAllowBashIfSandboxed` 直接放行）和 macOS/Linux 沙箱把 Claude Code 自身设为只读，都可能让老流程突然多弹确认框；同时还有一批 Monitor、后台 session 和定时任务相关的可靠性修复。
+亮点：修复：Node 18/20 下 `npm install` 曾装成半年前的老版本；破坏性变更：auto mode 两处收紧，老流程可能突然多问一句；破坏性变更：macOS/Linux 沙箱把 Claude Code 自身设为只读，Linux 固定用系统自带的 bwrap/socat；Plan mode 变聪明了：只在思路不明确时才建议用，自己决定要不要上 Explore/Plan agent；一批和后台 agent / 定时任务 / Monitor 强相关的可靠性修复；日常体验修复合集：Esc 吞消息、大 CLAUDE.md 报 Prompt too long、非英文文件名 @ 提及失败、Claude 撤销自己刚写的编辑</description>
+  </item>
   <item>
    <title>2026-12-10：2.1.340 → 2.1.341（2 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Sat, 31 Oct 2026 07:00:00 +0900</pubDate>
    <description>这期只收录了 2.1.314 一个版本，但别被版本号骗了：新增了收紧写权限的 `permissions.blockWritesOutsideWorkingDirectories`，修了一个 worktree 里沙盒保护失效的安全问题，还有两处容易踩坑的行为变化——Bash 工具不再认你自定义的 `which`，`FORCE_HYPERLINK=false` 的语义也反过来了。
 亮点：新增 `permissions.blockWritesOutsideWorkingDirectories`：堵住一类写权限绕过；`claude -p --resume`/`--continue` 进入 worktree 时沙盒保护曾经失效；后台 diff 刷新抢 `.git/index.lock` 导致并发 git 命令报错的问题修了；"到限额自动继续"在任务自我重启时可能悄悄绕过 3 次上限；Bash 工具不再继承你 shell 里自定义的 `which`；`FORCE_HYPERLINK=false` 现在才真的关闭超链接</description>
-  </item>
-  <item>
-   <title>2026-10-27：2.1.311 → 2.1.312（2 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-10-27</guid>
-   <pubDate>Tue, 27 Oct 2026 07:00:00 +0900</pubDate>
-   <description>这期可靠性修复为主，但藏着几处值得留意的变化：2.1.311 修了好几个“卡住不动”的老问题（API 拒绝重试的请求却被无限重试、中断要等超时才生效、标准会话超 200K tokens 直接报错），还把 `ultrathink` 升级成在新模型上跑满 xhigh effort；2.1.312 则撤回了刚上线没几天的 `claude_code.safety_event` 遥测事件，并悄悄改了 `--output-format json`/`stream-json` 的原始转义规则。
-亮点：`--output-format json`/`stream-json` 的原始转义规则变了；`claude_code.safety_event` 遥测事件被撤回；`ultrathink` 在新模型上跑满 xhigh effort；标准 context 会话不再因超 200K tokens 直接报错中断；修了几个“卡住不动”的可靠性老问题；超大 CLAUDE.md 不会再被截断覆写；cd 进子目录后技能不再失联</description>
   </item>
  </channel>
 </rss>
