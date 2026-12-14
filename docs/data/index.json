@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.346",
- "last_digest_date": "2026-12-12",
+ "last_version": "2.1.347",
+ "last_digest_date": "2026-12-15",
  "digests": [
+  {
+   "date": "2026-12-15",
+   "from": "2.1.347",
+   "to": "2.1.347",
+   "count": 1,
+   "tldr": "本期只有一个版本 2.1.347，但分量不轻：一口气带来 5 处破坏性变更，其中 auto mode 收紧了两类 Bash 权限（`xargs` 调起的命令不再被老 allow 规则覆盖、Agent SDK/GitHub Actions 里带 shell 语法的只读命令需要新权限）、TLS 握手不再信任未标记为 CA 的证书，用了企业代理证书或自动化脚本的人升级前务必核实；另外新增了防止 `rm` 误删主目录/整个磁盘的保护，还修了一批 `/compact`、MCP、记忆和 `/rewind` 相关的可靠性问题。"
+  },
   {
    "date": "2026-12-12",
    "from": "2.1.345",

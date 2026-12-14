@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sat, 12 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-15：2.1.347 → 2.1.347（1 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-15</guid>
+   <pubDate>Tue, 15 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期只有一个版本 2.1.347，但分量不轻：一口气带来 5 处破坏性变更，其中 auto mode 收紧了两类 Bash 权限（`xargs` 调起的命令不再被老 allow 规则覆盖、Agent SDK/GitHub Actions 里带 shell 语法的只读命令需要新权限）、TLS 握手不再信任未标记为 CA 的证书，用了企业代理证书或自动化脚本的人升级前务必核实；另外新增了防止 `rm` 误删主目录/整个磁盘的保护，还修了一批 `/compact`、MCP、记忆和 `/rewind` 相关的可靠性问题。
+亮点：破坏性变更：两处 Bash 权限收紧，自动化脚本和只读命令可能突然被拦下；破坏性变更：TLS 握手不再信任未标记为 CA 的根/中间证书；另外两处偏小众但要留意的破坏性变更：`CLAUDE_CONFIG_DIR` 与自托管 runner 的 `--nested-model-access`；安全：新增误删主目录/整个磁盘的保护；改进：auto mode 新增“允许一次/始终允许”确认框，一批 `/compact`、WebFetch、MCP 可靠性修复；修复合集：skill/command 里的 `$N` 参数、subagent 写文件限制、记忆被覆盖、`/rewind` 遗留 agent</description>
+  </item>
   <item>
    <title>2026-12-12：2.1.345 → 2.1.346（2 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Mon, 02 Nov 2026 07:00:00 +0900</pubDate>
    <description>这期只有 2.1.316 一个版本，但信息量不小：Opus 4.8 的 fast mode 进入退役倒计时（11 月 30 日后直接报错），修复了子代理被唤醒时模型错误跳回主会话的问题，还堵上了 `--restricted` 会话可能从工作目录外上传文件的安全缺口。
 亮点：Opus 4.8 的 fast mode 进入倒计时，11 月 30 日后直接报错；新增 `CLAUDE_CODE_SUBAGENT_EFFORT`，统一设定子代理的默认 effort；子代理被后台任务唤醒时，模型会错误地跳回主会话设置；`--restricted` 会话可能从工作目录外上传文件；`/code-review` 在 Claude Desktop 和网页 Code 标签里终于有结果卡片了；云端会话新增表单卡片，MCP 服务器要你填信息时不会再被静默取消</description>
-  </item>
-  <item>
-   <title>2026-10-31：2.1.314 → 2.1.314（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-10-31</guid>
-   <pubDate>Sat, 31 Oct 2026 07:00:00 +0900</pubDate>
-   <description>这期只收录了 2.1.314 一个版本，但别被版本号骗了：新增了收紧写权限的 `permissions.blockWritesOutsideWorkingDirectories`，修了一个 worktree 里沙盒保护失效的安全问题，还有两处容易踩坑的行为变化——Bash 工具不再认你自定义的 `which`，`FORCE_HYPERLINK=false` 的语义也反过来了。
-亮点：新增 `permissions.blockWritesOutsideWorkingDirectories`：堵住一类写权限绕过；`claude -p --resume`/`--continue` 进入 worktree 时沙盒保护曾经失效；后台 diff 刷新抢 `.git/index.lock` 导致并发 git 命令报错的问题修了；"到限额自动继续"在任务自我重启时可能悄悄绕过 3 次上限；Bash 工具不再继承你 shell 里自定义的 `which`；`FORCE_HYPERLINK=false` 现在才真的关闭超链接</description>
   </item>
  </channel>
 </rss>
