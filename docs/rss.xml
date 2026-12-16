@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-17：2.1.348 → 2.1.350（3 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-17</guid>
+   <pubDate>Thu, 17 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期三连发（2.1.348 → 2.1.350），信息量不小：MCP server 事件订阅、内置 Claude Platform 插件登场，auto mode 的沙箱网络确认和插件自动下载逻辑都变了，自托管 runner 还攒了四处破坏性变更，升级前建议过一遍 highlights。
+亮点：新功能：MCP server 事件订阅 + 内置 Claude Platform 插件，终端里直接查 API 文档；破坏性变更：自托管 runner 的 git 读取和 `--nested-model-access` 又变了四处；改进：沙箱网络确认框变了，subagent 并发上限翻倍，sandboxed 会话不再加载 shell 别名；改进：插件不再悄悄自动下载，`MEMORY.md` 不再被当成强制指令；安全：早前几个版本里，Claude 会把你让它记住的密码/验证码从自动记忆里删掉；修复合集：HTTP MCP 断网丢工具、超长 Bash 命令被误拦、插件市场更新吞掉本地改动</description>
+  </item>
   <item>
    <title>2026-12-15：2.1.347 → 2.1.347（1 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Wed, 04 Nov 2026 07:00:00 +0900</pubDate>
    <description>2.1.317 以修复和加固为主：新增了邮箱外泄前的确认检查和 Agent SDK 钩子的强制拦截模式，同时修掉了云端会话里 Artifact 操作被误判成需要审批、桌面端 MCP 服务器首轮后掉线等几个烦人问题；`claude -p` 在丢失 transcript 时的退出码也从 0 改成了 1，靠退出码判断成功的脚本和 CI 要留意。
 亮点：新增检查：工具调用要把你的账号邮箱发到网络前会先问一句；Agent SDK 钩子新增 `onFailure: "block"`，失败时直接挡住动作；云端会话不会再为 Artifact 发布/写数据库/存文件误跳出审批了；修复 Claude Desktop 里项目/本地 MCP 服务器首轮对话后掉线；`claude -p` 丢失 transcript 时，退出码从 0 变成了 1；Read 工具取消了“文件自上次读取后未变化”的占位回复</description>
-  </item>
-  <item>
-   <title>2026-11-02：2.1.316 → 2.1.316（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-11-02</guid>
-   <pubDate>Mon, 02 Nov 2026 07:00:00 +0900</pubDate>
-   <description>这期只有 2.1.316 一个版本，但信息量不小：Opus 4.8 的 fast mode 进入退役倒计时（11 月 30 日后直接报错），修复了子代理被唤醒时模型错误跳回主会话的问题，还堵上了 `--restricted` 会话可能从工作目录外上传文件的安全缺口。
-亮点：Opus 4.8 的 fast mode 进入倒计时，11 月 30 日后直接报错；新增 `CLAUDE_CODE_SUBAGENT_EFFORT`，统一设定子代理的默认 effort；子代理被后台任务唤醒时，模型会错误地跳回主会话设置；`--restricted` 会话可能从工作目录外上传文件；`/code-review` 在 Claude Desktop 和网页 Code 标签里终于有结果卡片了；云端会话新增表单卡片，MCP 服务器要你填信息时不会再被静默取消</description>
   </item>
  </channel>
 </rss>

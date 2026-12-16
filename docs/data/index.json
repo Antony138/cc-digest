@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.347",
- "last_digest_date": "2026-12-15",
+ "last_version": "2.1.350",
+ "last_digest_date": "2026-12-17",
  "digests": [
+  {
+   "date": "2026-12-17",
+   "from": "2.1.348",
+   "to": "2.1.350",
+   "count": 3,
+   "tldr": "本期三连发（2.1.348 → 2.1.350），信息量不小：MCP server 事件订阅、内置 Claude Platform 插件登场，auto mode 的沙箱网络确认和插件自动下载逻辑都变了，自托管 runner 还攒了四处破坏性变更，升级前建议过一遍 highlights。"
+  },
   {
    "date": "2026-12-15",
    "from": "2.1.347",
