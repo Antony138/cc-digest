@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-19：2.1.351 → 2.1.353（3 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-19</guid>
+   <pubDate>Sat, 19 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期三连发（2.1.351 → 2.1.353）：MCP server 来源的 Skills 转正式、auto mode 的拦截提示更透明之外，还修了几个有数据丢失风险的高危 bug（worktree 误删挂载磁盘、/rewind 误删文件、claude purge 误删相似项目的记忆），自托管 runner 和走自定义代理/CA 的订阅还各自攒了需要改配置的 breaking change。
+亮点：新功能：MCP server 来源的 Skills 转正式，`ctrl+x d` 一键跳过被拦的站点/命令；破坏性变更：自托管 runner 的 git 读取再收紧，走自定义代理/CA 的订阅请求路径要迁移到 `/v1/messages/`；修复：几个有数据丢失风险的高危 bug —— 删 worktree 误删挂载磁盘、/rewind 误删文件、claude purge 误删相似项目的记忆；改进：auto mode 拦截提示更透明，沙箱网站拦截 UI 改版；修复：MCP 和插件稳定性问题一揽子修复；提醒：Opus 4.1 退役时间表 + 仅支持 DSA/原始 DH 的服务器即将连不上云端会话</description>
+  </item>
   <item>
    <title>2026-12-17：2.1.348 → 2.1.350（3 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Fri, 06 Nov 2026 07:00:00 +0900</pubDate>
    <description>2.1.318 这期几乎全是修复和稳定性加固：最抢眼的是一个破坏性变更——IDE 内置终端里启动 Claude Code 不再自动装/更新插件了；同时修了权限确认框被按键抢跑误判、`--continue` 丢对话（2.1.314 的回归）、以及重启后 shell 命令跑错目录这几个容易让人心慌的问题。
 亮点：在 IDE 内置终端里启动，不再自动装/更新 Claude Code 插件；自托管 runner 编排器日志行格式调整，`retryable=` 字段挪了位置；恢复 2.1.286 及更早版本开始的旧会话时，模型早期的 thinking 不再保留；修复权限确认框被“抢跑按键”误判为已确认的问题；修复 `--continue` 在工具调用重试耗尽后丢失此前对话的问题（2.1.314 引入的回归）；修复重启后已批准的 shell 命令跑错目录的问题</description>
-  </item>
-  <item>
-   <title>2026-11-04：2.1.317 → 2.1.317（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-11-04</guid>
-   <pubDate>Wed, 04 Nov 2026 07:00:00 +0900</pubDate>
-   <description>2.1.317 以修复和加固为主：新增了邮箱外泄前的确认检查和 Agent SDK 钩子的强制拦截模式，同时修掉了云端会话里 Artifact 操作被误判成需要审批、桌面端 MCP 服务器首轮后掉线等几个烦人问题；`claude -p` 在丢失 transcript 时的退出码也从 0 改成了 1，靠退出码判断成功的脚本和 CI 要留意。
-亮点：新增检查：工具调用要把你的账号邮箱发到网络前会先问一句；Agent SDK 钩子新增 `onFailure: "block"`，失败时直接挡住动作；云端会话不会再为 Artifact 发布/写数据库/存文件误跳出审批了；修复 Claude Desktop 里项目/本地 MCP 服务器首轮对话后掉线；`claude -p` 丢失 transcript 时，退出码从 0 变成了 1；Read 工具取消了“文件自上次读取后未变化”的占位回复</description>
   </item>
  </channel>
 </rss>

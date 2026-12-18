@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.350",
- "last_digest_date": "2026-12-17",
+ "last_version": "2.1.353",
+ "last_digest_date": "2026-12-19",
  "digests": [
+  {
+   "date": "2026-12-19",
+   "from": "2.1.351",
+   "to": "2.1.353",
+   "count": 3,
+   "tldr": "本期三连发（2.1.351 → 2.1.353）：MCP server 来源的 Skills 转正式、auto mode 的拦截提示更透明之外，还修了几个有数据丢失风险的高危 bug（worktree 误删挂载磁盘、/rewind 误删文件、claude purge 误删相似项目的记忆），自托管 runner 和走自定义代理/CA 的订阅还各自攒了需要改配置的 breaking change。"
+  },
   {
    "date": "2026-12-17",
    "from": "2.1.348",
