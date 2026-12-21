@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-22：2.1.354 → 2.1.354（1 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-22</guid>
+   <pubDate>Tue, 22 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期最大的新闻是 Claude Opus 5.6 和 Sonnet 5.6 正式发布，成为大多数套餐和平台的默认模型，但 effort 等级会重置为 medium 需要自己重设；这版改动量巨大，还修了几个账单统计虚高、文件保存损坏风险的重要 bug，以及一批上一版带来的回归。
+亮点：新功能：Opus 5.6 和 Sonnet 5.6 发布，成为大多数套餐和平台的默认模型；破坏性变更：effort 重置为 medium，旧的 effort/autocompact 设置不会沿用，Sonnet 5.6 拒绝部分 thinking 配置；新功能：可以把本地文件发给支持的 connector，也能把 connector 给的文件存到本地；改进：Shift+Up/Down 快捷键调 effort，新增 sandbox.filesystem.ask 精细化文件权限；修复：/usage Stats 统计虚高 2-3 倍被修正，sshfs 保存失败现在不会再损坏文件；修复：上一版（2.1.353）带来的几个回归——`--json-schema` 误报成功、npm 更新失败、`/code-review --base` 审查错分支</description>
+  </item>
   <item>
    <title>2026-12-19：2.1.351 → 2.1.353（3 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Sun, 08 Nov 2026 07:00:00 +0900</pubDate>
    <description>这期只有 2.1.319 一个版本，但分量不轻：auto mode 的服务端安全审核默认扩大到关闭遥测/功能开关（包括走 LLM gateway）的场景，自定节奏的 `/loop` 也不再自动续期，另外还修了一个 Bash 权限绕过和一个 worktree 沙盒逃逸。
 亮点：auto mode 服务端审核扩大到关闭遥测/功能开关（包括 LLM gateway 后面）的场景；`/loop` 自定节奏模式改为跑完就结束，不再自动续期；新增 `permissions.denyInsteadOfPrompting`：自动化场景下不再卡在权限弹窗上干等；终端里新增 MCP 工具调用的后台任务支持；修复两个安全问题：Bash 权限检查可被环境变量前缀绕过、创建 worktree 时存在沙盒逃逸；修复一批容易让人摸不着头脑的稳定性问题</description>
-  </item>
-  <item>
-   <title>2026-11-06：2.1.318 → 2.1.318（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-11-06</guid>
-   <pubDate>Fri, 06 Nov 2026 07:00:00 +0900</pubDate>
-   <description>2.1.318 这期几乎全是修复和稳定性加固：最抢眼的是一个破坏性变更——IDE 内置终端里启动 Claude Code 不再自动装/更新插件了；同时修了权限确认框被按键抢跑误判、`--continue` 丢对话（2.1.314 的回归）、以及重启后 shell 命令跑错目录这几个容易让人心慌的问题。
-亮点：在 IDE 内置终端里启动，不再自动装/更新 Claude Code 插件；自托管 runner 编排器日志行格式调整，`retryable=` 字段挪了位置；恢复 2.1.286 及更早版本开始的旧会话时，模型早期的 thinking 不再保留；修复权限确认框被“抢跑按键”误判为已确认的问题；修复 `--continue` 在工具调用重试耗尽后丢失此前对话的问题（2.1.314 引入的回归）；修复重启后已批准的 shell 命令跑错目录的问题</description>
   </item>
  </channel>
 </rss>
