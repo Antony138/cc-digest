@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Tue, 22 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-24：2.1.355 → 2.1.357（3 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-24</guid>
+   <pubDate>Thu, 24 Dec 2026 07:00:00 +0900</pubDate>
+   <description>2.1.355～2.1.357 三连发都只给了一句「修复与稳定性改进」，没有披露任何具体条目；紧接在 2.1.354（Opus/Sonnet 5.6 发布）那次大版本之后转入收尾维护期，无新功能、无破坏性变更，直接升级即可。
+亮点：2.1.355～2.1.357：三个版本都仅注明「修复与稳定性改进」，未列出具体条目；紧接上期 2.1.354（Opus 5.6/Sonnet 5.6 发布）之后的收尾式小版本连发；无破坏性变更、无需改动任何配置</description>
+  </item>
   <item>
    <title>2026-12-22：2.1.354 → 2.1.354（1 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Mon, 09 Nov 2026 07:00:00 +0900</pubDate>
    <description>这期只有 2.1.321 一个版本，但信息量不小：Fable 5.2 上位成为默认 Fable 模型，之前锁定 Fable 5.1 的选择会被自动迁移，mods 的权限策略也变宽松了，另外修了一批安全问题（MCP OAuth 密钥可能被转发到别的域名、几处 Bash 权限/沙盒绕过）。
 亮点：默认 Fable 模型升级为 Fable 5.2；保存过的 Fable 5.1 选择会被自动迁移到 `fable`；mods 权限策略变宽松：写出来的 mod 默认直接启用，mod 自身调用不再弹权限确认；修复几个安全问题：MCP OAuth 密钥可能被转发到别的域名、几处权限/沙盒绕过；fast mode 改进：限流/过载时先试同模型的标准速度，不再乱切模型或反复重试；`claude -p` 在 Linux 上因 NFS 问题丢失输出时，不再悄悄退出 0</description>
-  </item>
-  <item>
-   <title>2026-11-08：2.1.319 → 2.1.319（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-11-08</guid>
-   <pubDate>Sun, 08 Nov 2026 07:00:00 +0900</pubDate>
-   <description>这期只有 2.1.319 一个版本，但分量不轻：auto mode 的服务端安全审核默认扩大到关闭遥测/功能开关（包括走 LLM gateway）的场景，自定节奏的 `/loop` 也不再自动续期，另外还修了一个 Bash 权限绕过和一个 worktree 沙盒逃逸。
-亮点：auto mode 服务端审核扩大到关闭遥测/功能开关（包括 LLM gateway 后面）的场景；`/loop` 自定节奏模式改为跑完就结束，不再自动续期；新增 `permissions.denyInsteadOfPrompting`：自动化场景下不再卡在权限弹窗上干等；终端里新增 MCP 工具调用的后台任务支持；修复两个安全问题：Bash 权限检查可被环境变量前缀绕过、创建 worktree 时存在沙盒逃逸；修复一批容易让人摸不着头脑的稳定性问题</description>
   </item>
  </channel>
 </rss>
