@@ -1,7 +1,14 @@
 {
- "last_version": "2.1.357",
- "last_digest_date": "2026-12-24",
+ "last_version": "2.1.358",
+ "last_digest_date": "2026-12-25",
  "digests": [
+  {
+   "date": "2026-12-25",
+   "from": "2.1.358",
+   "to": "2.1.358",
+   "count": 1,
+   "tldr": "本期只有 2.1.358 一个版本，核心是 Windows 上 auto mode 对 Git Bash 里 `rm` 命令的判断更智能了：遇到像 `cd out && rm -rf *` 这种目标没有直接写在命令里的删除操作，不再一律弹出询问或直接拒绝，而是会先检查实际要删的目标再放行。"
+  },
   {
    "date": "2026-12-24",
    "from": "2.1.355",

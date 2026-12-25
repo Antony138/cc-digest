@@ -5,7 +5,15 @@
   <link>https://antony138.github.io/cc-digest/</link>
   <description>Claude Code 更新的中文 AI 摘要，每 2-3 天一期。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0900</lastBuildDate>
+  <item>
+   <title>2026-12-25：2.1.358 → 2.1.358（1 个版本）</title>
+   <link>https://antony138.github.io/cc-digest/</link>
+   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-12-25</guid>
+   <pubDate>Fri, 25 Dec 2026 07:00:00 +0900</pubDate>
+   <description>本期只有 2.1.358 一个版本，核心是 Windows 上 auto mode 对 Git Bash 里 `rm` 命令的判断更智能了：遇到像 `cd out &amp;&amp; rm -rf *` 这种目标没有直接写在命令里的删除操作，不再一律弹出询问或直接拒绝，而是会先检查实际要删的目标再放行。
+亮点：Windows + Git Bash：auto mode 能看懂间接写出的 `rm` 目标了；对日常使用的影响：Windows 下的自动化脚本少挨几次打断；无破坏性变更，仅 Windows 用户相关，直接升级即可</description>
+  </item>
   <item>
    <title>2026-12-24：2.1.355 → 2.1.357（3 个版本）</title>
    <link>https://antony138.github.io/cc-digest/</link>
@@ -157,14 +165,6 @@
    <pubDate>Wed, 11 Nov 2026 07:00:00 +0900</pubDate>
    <description>2.1.322 只有一条更新:Vertex 上的 fast mode 扩展到 global/us/eu 三个区域,如果 Vertex 拒绝就自动回落到标准速度,无需手动切换。
 亮点：fast mode 登陆 Vertex 的 global/us/eu 区域；Vertex 拒绝 fast mode 请求时自动回落到标准速度；纯新增能力,无需改动配置</description>
-  </item>
-  <item>
-   <title>2026-11-09：2.1.321 → 2.1.321（1 个版本）</title>
-   <link>https://antony138.github.io/cc-digest/</link>
-   <guid isPermaLink="false">https://antony138.github.io/cc-digest/#2026-11-09</guid>
-   <pubDate>Mon, 09 Nov 2026 07:00:00 +0900</pubDate>
-   <description>这期只有 2.1.321 一个版本，但信息量不小：Fable 5.2 上位成为默认 Fable 模型，之前锁定 Fable 5.1 的选择会被自动迁移，mods 的权限策略也变宽松了，另外修了一批安全问题（MCP OAuth 密钥可能被转发到别的域名、几处 Bash 权限/沙盒绕过）。
-亮点：默认 Fable 模型升级为 Fable 5.2；保存过的 Fable 5.1 选择会被自动迁移到 `fable`；mods 权限策略变宽松：写出来的 mod 默认直接启用，mod 自身调用不再弹权限确认；修复几个安全问题：MCP OAuth 密钥可能被转发到别的域名、几处权限/沙盒绕过；fast mode 改进：限流/过载时先试同模型的标准速度，不再乱切模型或反复重试；`claude -p` 在 Linux 上因 NFS 问题丢失输出时，不再悄悄退出 0</description>
   </item>
  </channel>
 </rss>

@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-25",
+ "version_range": {
+  "from": "2.1.358",
+  "to": "2.1.358",
+  "count": 1
+ },
+ "tldr": "本期只有 2.1.358 一个版本，核心是 Windows 上 auto mode 对 Git Bash 里 `rm` 命令的判断更智能了：遇到像 `cd out && rm -rf *` 这种目标没有直接写在命令里的删除操作，不再一律弹出询问或直接拒绝，而是会先检查实际要删的目标再放行。",
+ "highlights": [
+  {
+   "title": "Windows + Git Bash：auto mode 能看懂间接写出的 `rm` 目标了",
+   "category": "改进",
+   "detail": "在 Windows 上通过 Git Bash 执行命令时，如果一条 `rm` 命令的删除目标不是直接写在命令本身里，而是依赖前面的 `cd` 之类操作间接确定的（典型例子就是 `cd out && rm -rf *`），auto mode 以前的策略是要么弹出确认、要么干脆拒绝执行。这次改成了先解析出命令实际会删除的路径，确认范围安全后再放行，不再因为“看不懂目标”就一刀切地打断。",
+   "action": null,
+   "versions": [
+    "2.1.358"
+   ]
+  },
+  {
+   "title": "对日常使用的影响：Windows 下的自动化脚本少挨几次打断",
+   "category": "改进",
+   "detail": "这类“先 cd 再 rm -rf *”的写法在清理构建产物、临时目录时很常见，之前在 Windows + Git Bash + auto mode 组合下经常被误判成危险操作而卡住，需要手动确认才能继续。这次更新后，只要目标确实安全，流程会更顺畅，减少不必要的中断，同时并没有放松对真正危险删除操作的把关。",
+   "action": null,
+   "versions": [
+    "2.1.358"
+   ]
+  },
+  {
+   "title": "无破坏性变更，仅 Windows 用户相关，直接升级即可",
+   "category": "改进",
+   "detail": "这是一次纯粹针对 Windows/Git Bash 场景的体验改进，不涉及任何命令、配置项或默认行为的破坏性调整，macOS/Linux 用户基本感知不到差异，无需做任何额外操作。",
+   "action": null,
+   "versions": [
+    "2.1.358"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "version": "2.1.358",
+   "date": "2026-12-24",
+   "bullets": [
+    "Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing"
+   ]
+  }
+ ]
+}
